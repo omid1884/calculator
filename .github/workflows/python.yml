@@ -1,0 +1,27 @@
+
+name: Python Calculator Workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  run-calculator:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v6
+
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Run Calculator
+        run: python main.py
+
+      - name: Run Tests
+        run: python -m unittest -v test_main
